@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Это тебе сегодня 32?</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+}
+
+.card {
+  max-width: 420px;
+  margin: 40px auto;
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 24px;
+  text-align: center;
+  box-shadow: 0 14px 30px rgba(0,0,0,0.12);
+}
+
+img {
+  width: 100%;
+  border-radius: 16px;
+  margin-bottom: 10px;
+}
+
+button {
+  background: #111;
+  color: #fff;
+  border: none;
+  padding: 14px 26px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+/* Анимации */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.fade-in {
+  animation: fadeIn 1.2s ease forwards;
+}
+
+.pulse {
+  display: inline-block;
+  animation: pulse 1.6s ease-in-out infinite;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" src="music.mp3" loop></audio>
+
+<div class="card" id="app"></div>
+
+<script>
+const app = document.getElementById("app");
+const music = document.getElementById("bgMusic");
+
+let step = 0;
+let autoDelay = 4500;
+let timer = null;
+
+const screens = [
+
+  `
+  <h2>🎉 Это тебе сегодня 32?</h2>
+  <img src="photo1.jpg">
+  <p>
+    Да-да, именно тебе — Мой Лёлик 😎  
+    <br><br>
+    Возраст, когда уверенность — спокойная,  
+    стиль — осознанный,  
+    а харизма — без усилий
+  </p>
+  `,
+
+  `
+  <h2>📸</h2>
+  <img src="photo2.jpg">
+  <p>Уверенность читается без слов</p>
+  `,
+
+  `
+  <h2>🧠</h2>
+  <img src="photo3.jpg">
+  <p>
+    Интеллект.  
+    Интерес к новому.  
+    Умение думать шире.
+  </p>
+  `,
+
+  `
+  <h2>😄</h2>
+  <img src="photo4.jpg">
+  <p>
+    Если Лёлик принял решение —  
+    он идёт своим путём
+  </p>
+  `,
+
+  `
+  <h2>🍳</h2>
+  <img src="photo5.jpg">
+  <p>
+    Вкусно готовит.  
+    Красиво принимает.  
+    Собирает людей.
+  </p>
+  `,
+
+  `
+  <h2>🧭</h2>
+  <img src="photo6.jpg">
+  <p>
+    Где Мой Лёлик —  
+    там всегда правильная атмосфера
+  </p>
+  `,
+
+  `
+  <h2>📸</h2>
+  <img src="photo7.jpg">
+  <p>
+    32 — это не цифра.  
+    Это состояние.
+  </p>
+  `
+];
+
+function showNext() {
+  if (step < screens.length) {
+    app.innerHTML = `<div class="fade-in">${screens[step]}</div>`;
+    step++;
+    timer = setTimeout(showNext, autoDelay);
+  } else {
+    showFinal();
+  }
+}
+
+function showFinal() {
+  app.innerHTML = `
+    <div class="fade-in">
+      <h2>🎂 Мой Лёлик, с днём рождения!</h2>
+      <img src="photo8.jpg">
+      <p>
+        Пусть рядом будут настоящие люди,  
+        разговоры — искренние,  
+        идеи — смелые,  
+        а жизнь — вкусная и интересная.
+        <br><br>
+        Оставайся собой.  
+        Таким тебя и ценят 🤍
+        <br><br>
+        <strong>
+        Ты мой самый лучший и неповторный Лельчик,  
+        люблю и обнимаю,  
+        мамуся
+        </strong>
+      </p>
+    </div>
+  `;
+  music.play();
+  setTimeout(showEnd, 9000);
+}
+
+function showEnd() {
+  app.innerHTML = `
+    <div class="fade-in">
+      <h2>✨ Конец</h2>
+      <p style="font-size:18px;">
+        но это только начало <span class="pulse">😉</span>
+      </p>
+    </div>
+  `;
+}
+
+/* Стартовый экран */
+app.innerHTML = `
+  <div class="fade-in">
+    <h2>💛 Маленький сюрприз</h2>
+    <p>Увімкни звук і натисни кнопку</p>
+    <button onclick="start()">Почати</button>
+  </div>
+`;
+
+function start() {
+  music.play();
+  showNext();
+}
+</script>
+
+</body>
+</html>
